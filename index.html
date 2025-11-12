@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SC<STUDENT_ID> Frontend (Remix VM)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    section {
+      background: #fff;
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    input, button {
+      margin-top: 8px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Smart Contract - SC&lt;210504010&gt;</h1>
+
+  <section>
+    <h3>1️⃣ İsim Kaydet</h3>
+    <input id="nameInput" placeholder="Adını gir..." />
+    <button onclick="setName()">Kaydet</button>
+  </section>
+
+  <section>
+    <h3>2️⃣ İsim Görüntüle</h3>
+    <input id="addressInput" placeholder="Adres (örnek)" />
+    <button onclick="getName()">Görüntüle</button>
+    <p id="nameResult"></p>
+  </section>
+
+  <section>
+    <h3>3️⃣ Sayaç</h3>
+    <p>Şu anki değer: <span id="countValue">0</span></p>
+    <button onclick="increaseCount()">Artır</button>
+    <button onclick="resetCount()">Sıfırla</button>
+  </section>
+
+  <script>
+    // Ben: kontrat verilerini simüle ediyorum.
+    let storedNames = {};
+    let count = 0;
+    let owner = "0x1234...Owner";
+
+    function setName() {
+      const name = document.getElementById("nameInput").value;
+      if (!name) {
+        alert("Lütfen bir isim gir.");
+        return;
+      }
+      const address = "0xSimulatedUser";
+      storedNames[address] = name;
+      alert("İsim başarıyla kaydedildi: " + name);
+    }
+
+    function getName() {
+      const addr = document.getElementById("addressInput").value || "0xSimulatedUser";
+      const name = storedNames[addr];
+      document.getElementById("nameResult").innerText = name ? "İsim: " + name : "Bu adrese ait kayıt yok.";
+    }
+
+    function increaseCount() {
+      count += 1;
+      document.getElementById("countValue").innerText = count;
+      alert("Sayaç artırıldı: " + count);
+    }
+
+    function resetCount() {
+      count = 0;
+      document.getElementById("countValue").innerText = count;
+      alert("Sayaç sıfırlandı!");
+    }
+  </script>
+</body>
+</html>
