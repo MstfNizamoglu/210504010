@@ -1,87 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <title>SC<STUDENT_ID> Frontend (Remix VM)</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 30px;
-      background-color: #f9f9f9;
-    }
-    h1 {
-      color: #2c3e50;
-    }
-    section {
-      background: #fff;
-      padding: 15px;
-      margin-top: 15px;
-      border-radius: 10px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-    }
-    input, button {
-      margin-top: 8px;
-      padding: 5px;
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <title>Rectangle Area dApp 210504010</title>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.6.0/dist/ethers.umd.min.js"></script>
 </head>
+
 <body>
-  <h1>Smart Contract - SC&lt;210504010&gt;</h1>
+  <h1>Rectangle Area dApp - 210504010</h1>
 
-  <section>
-    <h3>1️⃣ İsim Kaydet</h3>
-    <input id="nameInput" placeholder="Adını gir..." />
-    <button onclick="setName()">Kaydet</button>
-  </section>
+  <button id="connectButton">Connect Wallet 210504010</button>
+  <br><br>
 
-  <section>
-    <h3>2️⃣ İsim Görüntüle</h3>
-    <input id="addressInput" placeholder="Adres (örnek)" />
-    <button onclick="getName()">Görüntüle</button>
-    <p id="nameResult"></p>
-  </section>
+  <label>Width 210504010:</label>
+  <input id="widthInput" type="number" min="1" />
+  <button id="setWidthButton">Set Width 210504010</button>
+  <br><br>
 
-  <section>
-    <h3>3️⃣ Sayaç</h3>
-    <p>Şu anki değer: <span id="countValue">0</span></p>
-    <button onclick="increaseCount()">Artır</button>
-    <button onclick="resetCount()">Sıfırla</button>
-  </section>
+  <label>Height 210504010:</label>
+  <input id="heightInput" type="number" min="1" />
+  <button id="setHeightButton">Set Height 210504010</button>
+  <br><br>
 
-  <script>
-    // Ben: kontrat verilerini simüle ediyorum.
-    let storedNames = {};
-    let count = 0;
-    let owner = "0x1234...Owner";
+  <button id="areaButton">Calculate Area 210504010</button>
 
-    function setName() {
-      const name = document.getElementById("nameInput").value;
-      if (!name) {
-        alert("Lütfen bir isim gir.");
-        return;
-      }
-      const address = "0xSimulatedUser";
-      storedNames[address] = name;
-      alert("İsim başarıyla kaydedildi: " + name);
+  <h2 id="result"></h2>
+
+<script>
+  // ---------------------------
+  // Replace these with real values
+  // ---------------------------
+  const CONTRACT_ADDRESS = "0xd8b934580fcE35a11B58C6D73aDeE468a2833fa8";
+
+  const ABI =
+[
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "h",
+				"type": "uint256"
+			}
+		],
+		"name": "setHeight",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "w",
+				"type": "uint256"
+			}
+		],
+		"name": "setWidth",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "area",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getHeight",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getWidth",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	}
+]
+
+  let provider;
+  let signer;
+  let contract;
+
+  // ---------------------------
+  // Connect Wallet
+  // ---------------------------
+  document.getElementById("connectButton").onclick = async () => {
+    if (typeof window.ethereum !== "undefined") {
+      await ethereum.request({ method: "eth_requestAccounts" });
+
+      provider = new ethers.BrowserProvider(window.ethereum);
+      signer = await provider.getSigner();
+      contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
+
+      alert("Wallet connected! 210504010");
+    } else {
+      alert("Please install MetaMask first.");
     }
+  };
 
-    function getName() {
-      const addr = document.getElementById("addressInput").value || "0xSimulatedUser";
-      const name = storedNames[addr];
-      document.getElementById("nameResult").innerText = name ? "İsim: " + name : "Bu adrese ait kayıt yok.";
+  // ---------------------------
+  // Set Width
+  // ---------------------------
+  document.getElementById("setWidthButton").onclick = async () => {
+    const w = document.getElementById("widthInput").value;
+    if (!w || w <= 0) {
+      alert("Please enter a valid width > 0");
+      return;
     }
+    try {
+      const tx = await contract.setWidth(w);
+      await tx.wait();
+      alert("Width set successfully! (210504010)");
+    } catch (e) {
+      alert("Error: " + e);
+    }
+  };
 
-    function increaseCount() {
-      count += 1;
-      document.getElementById("countValue").innerText = count;
-      alert("Sayaç artırıldı: " + count);
+  // ---------------------------
+  // Set Height
+  // ---------------------------
+  document.getElementById("setHeightButton").onclick = async () => {
+    const h = document.getElementById("heightInput").value;
+    if (!h || h <= 0) {
+      alert("Please enter a valid height > 0");
+      return;
     }
+    try {
+      const tx = await contract.setHeight(h);
+      await tx.wait();
+      alert("Height set successfully! (210504010)");
+    } catch (e) {
+      alert("Error: " + e);
+    }
+  };
 
-    function resetCount() {
-      count = 0;
-      document.getElementById("countValue").innerText = count;
-      alert("Sayaç sıfırlandı!");
+  // ---------------------------
+  // Calculate Area
+  // ---------------------------
+  document.getElementById("areaButton").onclick = async () => {
+    try {
+      const a = await contract.area();
+      document.getElementById("result").innerText = "Area = " + a + " (210504010)";
+    } catch (e) {
+      alert("Error: " + e);
     }
-  </script>
+  };
+
+</script>
+
 </body>
 </html>
+
